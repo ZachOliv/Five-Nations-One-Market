@@ -15,9 +15,10 @@ export function TimelineSection() {
           A Century of Selling the Automobile
         </h2>
         <p className="mt-3 max-w-2xl text-pretty text-muted-foreground">
-          Twelve stops, from the Model T to the electric vehicle. Each stop gives a campaign, its
-          slogan, the history behind it, and how the ads compared with the actual cars. The design
-          changes from vintage print to modern as you move forward in time.
+          Explore twelve stops in automotive advertising history, from the Model T to the electric
+          vehicle. At each stop, discover a campaign and its slogan, learn what shaped it, and see
+          how the car measured up to the ads. The exhibit shifts from vintage print to contemporary
+          design as you move through the decades.
         </p>
         {activeBrands.length > 0 && (
           <p className="mt-4 text-sm" aria-live="polite">
