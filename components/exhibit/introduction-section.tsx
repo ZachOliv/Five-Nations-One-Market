@@ -12,7 +12,7 @@ export function IntroductionSection() {
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.25em] text-signal">Introduction</p>
           <h2 id="intro-heading" className="mt-2 text-balance font-serif text-3xl text-navy md:text-4xl">
-            Advertisements as Cultural
+            Advertisements as Cultural Artifacts
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-pretty leading-relaxed">
             <p>
