@@ -11,7 +11,7 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                          "strategy":  "BMW differentiated itself by emphasizing performance-oriented luxury rather than competing exclusively through comfort, size, or prestige.",
                          "evidence":  "BMW\u0027s American automobile sales increased from 15,007 vehicles in 1974 to 19,419 in 1975 and 26,040 in 1976. This represents approximately 73.5% growth between 1974 and 1976.",
                          "significance":  "The slogan demonstrates how international manufacturers could establish distinctive identities within the American market by emphasizing characteristics that differed from traditional domestic advertising.",
-                         "limitations":  "BMW\u0027s sales growth supports the commercial relevance of its positioning. However, changes to its American distribution network also occurred during this period. The increase cannot be attributed entirely to the advertising campaign.",
+                         "limitations":  "BMW was taking over U.S. distribution as its sales rose. The records describe the brand’s expansion and cannot isolate how much the new line contributed.",
                          "artifact":  {
                                           "label":  "BMW Group Historical Advertising Archive",
                                           "url":  "https://www.press.bmwgroup.com/usa/article/attachment/T0447993EN_US/627933#page=1"
@@ -31,7 +31,7 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                      "imagery":  "The films incorporate driving sequences, cinematic storytelling, and vehicle performance into their narratives. BMW\u0027s vehicles become active components of the story rather than stationary products being displayed.",
                      "audience":  "The campaign appears to target technology-oriented consumers, automobile enthusiasts, and individuals interested in entertainment and performance.",
                      "strategy":  "BMW differentiated itself through branded entertainment. By producing content that audiences could voluntarily watch, the company attempted to establish deeper engagement than conventional advertisements typically provided.",
-                     "evidence":  "Historical film downloads, website traffic, audience engagement, and BMW\u0027s annual American sales would provide relevant measurements. Campaign-specific engagement would be particularly useful because it measures audience interest more directly than company-wide sales.",
+                     "evidence":  "The Census Bureau estimated that half of U.S. households had internet access in September 2001. Online distribution let viewers choose to watch a BMW film, while access and connection speeds limited its potential audience.",
                      "significance":  "The campaign represents an early example of automobile manufacturers using internet-based entertainment to communicate their brand identities.",
                      "limitations":  "Film views and website engagement could demonstrate the campaign\u0027s reach, but they would not necessarily establish that viewers purchased BMW vehicles. Verified campaign-period viewing statistics are not included here.",
                      "artifact":  {
@@ -53,9 +53,9 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                      "imagery":  "The contrast between mythological characters and ordinary modern life creates humor. The electric BMW becomes part of the story, helping connect advanced technology with an enjoyable and recognizable consumer experience.",
                      "audience":  "The campaign targets potential luxury electric vehicle buyers while also reaching the broader audience associated with Super Bowl advertising.",
                      "strategy":  "BMW attempted to position electric vehicles as an extension of its established performance-oriented identity rather than a departure from traditional driving enjoyment.",
-                     "evidence":  "Relevant measurements include BMW iX sales, BMW\u0027s overall electric vehicle sales, advertisement impressions, and consumer engagement. Super Bowl viewership provides context for potential exposure but does not measure individual advertisement effectiveness.",
+                     "evidence":  "BMW rated the iX xDrive50 at 516 combined horsepower. That specification gives the lightning joke a connection to the performance of the vehicle featured in the commercial.",
                      "significance":  "The campaign reflects how established luxury manufacturers adapted their advertising during the transition toward electric vehicles.",
-                     "limitations":  "Celebrity recognition and humor may help attract consumer attention, but campaign-specific recall, brand perception, or purchase-intention studies would be necessary to establish their effectiveness.",
+                     "limitations":  "The joke depends on recognizing Zeus and connecting lightning to the electric car. The available sources establish the joke and the advertised specifications. They give no measure of viewer recall.",
                      "artifact":  {
                                       "label":  "iSpot – BMW Zeus \u0026 Hera",
                                       "url":  "https://www.ispot.tv/ad/bVp6/bmw-ix-super-bowl-2022-zeus-and-hera-ft-arnold-schwarzenegger-salma-hayek-t1"
@@ -77,7 +77,7 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                                "strategy":  "Toyota differentiated itself from manufacturers associated with larger vehicles by emphasizing smaller automobiles and established manufacturing experience.",
                                "evidence":  "Toyota surpassed Volkswagen as the leading import automobile brand in the United States in 1975, according to Toyota\u0027s corporate history. This achievement occurred shortly after the advertisement appeared and demonstrates the company\u0027s growing competitive position.",
                                "significance":  "The advertisement demonstrates how economic conditions can influence consumer preferences and create opportunities for international manufacturers.",
-                               "limitations":  "Toyota\u0027s growing market presence supports the relevance of its practical advertising strategy. However, gasoline prices, vehicle reliability, pricing, and distribution also influenced consumer demand.",
+                               "limitations":  "Growing import sales give the small-car pitch context. Gasoline prices, reliability, pricing, and dealer availability also shaped demand.",
                                "artifact":  {
                                                 "label":  "Oklahoma Historical Society",
                                                 "url":  "https://gateway.okhistory.org/ark:/67531/metadc2038049/m1/11/"
@@ -133,7 +133,7 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                           "imagery":  "The campaign\u0027s emphasis on movement and experiences complements the slogan\u0027s broader interpretation of mobility. The automobile serves as a means of accessing opportunities rather than being the sole focus of the message.",
                           "audience":  "The slogan appeals to a broad audience, including families, younger consumers, commuters, and individuals interested in travel or personal experiences.",
                           "strategy":  "Toyota used a flexible brand message that could be applied across multiple product categories. This allowed the company to maintain consistent advertising while targeting consumers with different transportation needs.",
-                          "evidence":  "Toyota\u0027s annual American sales and market share surrounding the campaign\u0027s introduction would provide commercial context. Brand-awareness and consumer-perception studies would offer more direct evidence of whether the slogan strengthened Toyota\u0027s identity.",
+                          "evidence":  "Toyota reported 236,659 U.S. Prius-family sales in 2012. The lineup gave the company a concrete example of the range of vehicles its open-ended invitation could cover.",
                           "significance":  "The campaign reflects a broader shift toward marketing experiences and lifestyles rather than focusing exclusively on automobile specifications.",
                           "limitations":  "The slogan\u0027s flexibility makes it suitable for multiple campaigns, but its actual effectiveness would need to be established through consumer research rather than linguistic interpretation alone.",
                           "artifact":  {
@@ -155,7 +155,7 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                               "imagery":  "The advertisement uses the brothers\u0027 relationship and athletic journey to create an emotional narrative. The focus on human experiences distinguishes it from conventional commercials centered around vehicle features.",
                               "audience":  "The campaign reaches a broad audience rather than targeting buyers of a particular vehicle. Its message appeals to individuals who value determination, inclusion, and personal achievement.",
                               "strategy":  "Toyota attempted to differentiate itself through corporate values and emotional storytelling. The campaign strengthens the company\u0027s broader mobility identity rather than directly promoting a specific product.",
-                              "evidence":  "Advertisement reach, brand sentiment, consumer recall, and purchase-intention studies would provide more appropriate measurements than individual vehicle sales because the advertisement does not focus on a particular model.",
+                              "evidence":  "Toyota’s release identifies the McKeever brothers. The film’s focus on their relationship explains why a division-wide sales count offers little insight into the invitation to pursue a personal goal.",
                               "significance":  "The advertisement demonstrates how automobile manufacturers increasingly communicate social and human values alongside their commercial identities.",
                               "limitations":  "The advertisement\u0027s emotional narrative provides a potential opportunity to strengthen brand recognition. However, its actual effect on consumer perceptions would require audience research.",
                               "artifact":  {
@@ -177,16 +177,15 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                         "imagery":  "The reproduced trademark exhibit places the safety line in a separate dark banner. The contrast gives the two-word instruction room to stand on its own. The timeline illustration comes from a 1993 Volvo brochure and provides period context.",
                         "audience":  "The message appears to appeal to families, safety-conscious drivers, and consumers who prioritize protection and long-term dependability.",
                         "strategy":  "Volvo differentiated itself by emphasizing occupant protection rather than competing exclusively through styling, performance, or affordability.",
-                        "evidence":  "Independent crash-test results, vehicle safety ratings, and traffic injury statistics would provide more relevant supporting evidence than company-wide sales alone.",
+                        "evidence":  "NHTSA recorded 39,250 U.S. traffic deaths in 1992. The national toll helps explain the ready recognition of a road-safety instruction. It covers all road users, so it cannot evaluate Volvo’s design.",
                         "significance":  "The slogan demonstrates how safety became a recognizable component of automobile brand identity rather than simply a technical requirement.",
-                        "limitations":  "The slogan communicates Volvo\u0027s safety-oriented positioning, but its effectiveness would require evidence showing that consumers associated Volvo with safety and considered that association when making purchasing decisions.",
+                        "limitations":  "The trademark decision reproduces only part of the print ad. The available sources establish the wording and its placement. Audience response and the comparative fatality claim in the excerpt remain unverified.",
                         "artifact":  {
                                          "label":  "USPTO Trademark Record, p. 8",
                                          "url":  "https://ttab-reading-room.uspto.gov/cms/rest/legal-proceeding/74212578/decision/EXA_16.pdf#page=8"
                                      },
-                        "scholarship":  [
-
-                                        ],
+                        "sourceNote": "The indexed trademark decision reproduces part of the 1992 ad. The direct USPTO PDF returned a 404 in the link check. The timeline image comes from a separate 1993 brochure.",
+                        "scholarship":  [],
                         "additionalSources":  [
                                                   {
                                                       "label":  "Volvo Cars Safety Heritage",
@@ -203,9 +202,9 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                       "imagery":  "The campaign\u0027s research-oriented presentation reinforces the connection between vehicle engineering and occupant protection. Its overall message places human safety ahead of traditional product styling.",
                       "audience":  "The campaign appeals to safety-conscious consumers, families, individuals interested in equality, and members of the automobile industry involved in vehicle design.",
                       "strategy":  "By publicly sharing safety research, Volvo attempted to reinforce its reputation as a manufacturer committed to occupant protection. This approach emphasizes leadership through knowledge and social responsibility.",
-                      "evidence":  "Research comparing crash injury outcomes across different occupant groups would provide meaningful quantitative support. The number and scope of studies included in Volvo\u0027s research initiative could also help demonstrate the extent of its commitment.",
+                      "evidence":  "Volvo’s public E.V.A. library includes research on how factors such as occupant size and seating position affect injury risk. Making the archive available turned ‘for all’ into a claim readers could assess against specific research.",
                       "significance":  "The campaign reflects the increasing importance of inclusive product design and demonstrates how manufacturers can incorporate social concerns into established brand identities.",
-                      "limitations":  "Publicly available research supports the company\u0027s commitment to the initiative. However, independent safety outcomes and consumer-perception studies would be necessary to determine its broader impact.",
+                      "limitations":  "The library documents the initiative’s focus and scope. Its publication alone gives no measure of whether other manufacturers changed their designs or reduced injuries.",
                       "artifact":  {
                                        "label":  "Volvo Cars – Equal Vehicles for All",
                                        "url":  "https://www.youtube.com/watch?v=M47fd7MMMds"
@@ -255,7 +254,7 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                           "imagery":  "The advertisement\u0027s practical message encourages consumers to evaluate Hyundai\u0027s products in relation to their everyday transportation needs. In the preserved print ad, the tagline sits beside a large shape made by the car window and door. That close view puts the reader near an everyday point of contact with the product, consistent with the practical pitch.",
                           "audience":  "Hyundai appears to target budget-conscious consumers, first-time automobile buyers, and households seeking affordable transportation.",
                           "strategy":  "Hyundai used affordability and practical value to reduce barriers to considering an unfamiliar automobile manufacturer. This allowed the company to compete without relying on an established American brand reputation.",
-                          "evidence":  "Hyundai\u0027s first-year American sales and the introductory price of its Excel would provide relevant evidence of consumer acceptance. Hyundai reports its first-year sales in the source below. Comparable introductory price data are unavailable in this exhibit.",
+                          "evidence":  "Hyundai reports 168,882 U.S. sales in its debut year, 1986. The scale of entry gives context to the value pitch. The paired Korean-market image does not represent a U.S. print execution.",
                           "significance":  "The advertisement reflects how emerging international manufacturers could use economic value to establish themselves within an already competitive automobile market.",
                           "limitations":  "Strong initial sales could support the relevance of Hyundai\u0027s value-oriented positioning. However, pricing, dealership availability, and product characteristics would also influence consumer demand.",
                           "artifact":  {
@@ -277,7 +276,7 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                               "imagery":  "The commercial\u0027s explanation of the Assurance program places the consumer\u0027s financial circumstances at the center of the message. The program itself becomes the main selling point rather than the appearance of a particular vehicle.",
                               "audience":  "The campaign targets consumers who needed transportation but were hesitant to make a major financial commitment because of employment uncertainty.",
                               "strategy":  "Hyundai differentiated itself by addressing perceived financial risk. Instead of relying exclusively on discounts, the company offered qualifying customers additional protection against certain unexpected circumstances.",
-                              "evidence":  "Between 2008 and 2009, Hyundai\u0027s American market share, as reported in the Ward\u0027s series reproduced in the case study, increased from 2.98% to 4.10%, representing an increase of 1.12 percentage points, or approximately 37.6% relative growth.\n\nDuring the same period, overall American vehicle sales declined from 13.493 million to 10.601 million, a decrease of approximately 21.4%.\n\nThe exhibit\u0027s market explorer calculates 3.04% and 4.18% using BEA U.S. light-vehicle totals. Ward\u0027s published market totals differ from the BEA totals.",
+                              "evidence":  "Between 2008 and 2009, Hyundai\u0027s American market share, as reported in the Ward\u0027s series reproduced in the case study, increased from 2.98% to 4.10%, representing an increase of 1.12 percentage points, or approximately 37.6% relative growth.\n\nDuring the same period, overall American vehicle sales declined from 13.493 million to 10.601 million, a decrease of approximately 21.4%.\n\nThe exhibit\u0027s supporting evidence calculates 3.04% and 4.18% using BEA U.S. light-vehicle totals. Ward\u0027s published market totals differ from the BEA totals.",
                               "significance":  "The campaign demonstrates how automobile advertising can respond directly to economic conditions and address consumer concerns that extend beyond the product itself.",
                               "limitations":  "Hyundai\u0027s market share growth during an industry-wide downturn provides meaningful evidence of its competitive performance. However, vehicle pricing, product availability, government incentives, and other promotional activities also contributed to market outcomes.",
                               "artifact":  {
@@ -308,7 +307,7 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                               "imagery":  "The advertisement moves between different historical periods and technologies. These comparisons create humor while reinforcing the idea that products naturally improve as new technologies become available.",
                               "audience":  "The campaign appears to target consumers interested in technology, individuals considering electric vehicles, and buyers who may remain uncertain about transitioning away from gasoline-powered transportation.",
                               "strategy":  "Hyundai attempted to establish itself as an innovative manufacturer rather than relying on its earlier reputation for affordability. The IONIQ 5 provided an opportunity to communicate this transformation.",
-                              "evidence":  "IONIQ 5 sales, Hyundai\u0027s electric vehicle market share, charging capabilities, and overall American electric vehicle adoption would provide relevant evidence for evaluating the campaign\u0027s technological and commercial context.",
+                              "evidence":  "Hyundai advertised an IONIQ 5 charge from 10% to 80% in about 18 minutes under suitable fast-charging conditions. The figure gives the commercial’s broad idea of progress a concrete benefit and depends on the charger and battery conditions.",
                               "significance":  "The advertisement demonstrates how an emerging international manufacturer can gradually transform its brand identity and compete through technological advancement.",
                               "limitations":  "Electric vehicle sales can demonstrate consumer acceptance of the product, but factors such as charging infrastructure, incentives, pricing, and vehicle availability also affect demand.",
                               "artifact":  {
@@ -330,9 +329,9 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                          "imagery":  "The campaign connects sports and technological advancement to Hyundai\u0027s future-oriented identity. The World Cup film connects youth football and Son Heung-min with Atlas, placing advanced technology inside a recognizable sporting setting.",
                          "audience":  "The campaign targets an international audience, including sports fans, technology-oriented consumers, and individuals interested in future transportation developments.",
                          "strategy":  "Hyundai attempted to establish a broader corporate identity centered around technological innovation. This allows the company to communicate developments beyond individual automobile models.",
-                         "evidence":  "Campaign impressions, digital engagement, brand-awareness surveys, and available year-to-date sales could provide relevant evidence. Complete 2026 annual sales figures are not yet available.",
+                         "evidence":  "The EIA’s 2025 battery-electric share provides context for the U.S. market before the global campaign. The measure covers new light-duty vehicle sales and leaves out the other technologies in the campaign.",
                          "significance":  "The campaign demonstrates how automobile manufacturers increasingly position themselves as technology and mobility companies rather than exclusively vehicle manufacturers.",
-                         "limitations":  "The international reach of the campaign provides an opportunity to strengthen Hyundai\u0027s brand recognition. However, campaign-specific audience data would be necessary to determine its actual impact.",
+                         "limitations":  "The campaign materials document a shared international message. Comparable evidence of audience response is unavailable.",
                          "artifact":  {
                                           "label":  "Hyundai – Next Starts Now",
                                           "url":  "https://www.youtube.com/watch?v=iyY8PwBnxy4"
@@ -383,7 +382,7 @@ export const ADDITIONAL_CAMPAIGN_RESEARCH: Record<string, SuppliedResearch> = {
                                   "imagery":  "The global campaign presents football through Son Heung-min and a wider sporting audience. Hyundai Korea places the same English campaign line on its domestic channel. The source pair shows a difference in distribution and audience address without establishing differences in reception.",
                                   "audience":  "The campaign targets an international audience while potentially adapting individual advertisements to consumers in specific markets.",
                                   "strategy":  "Hyundai uses standardized global messaging to reinforce a consistent corporate identity. This differs from BMW\u0027s historical approach of using distinct slogans to communicate similar brand values.",
-                                  "evidence":  "Comparable advertisement impressions, engagement statistics, and brand-awareness surveys from South Korea and the United States would provide relevant evidence. Raw sales totals would be difficult to compare because the two automobile markets differ significantly in size and competitive structure.",
+                                  "evidence":  "The launch materials document the shared line across markets. Comparable audience measures for South Korea and the United States are unavailable.",
                                   "significance":  "The comparison illustrates how globalization and digital media have expanded manufacturers\u0027 opportunities to communicate consistent messages across international markets.",
                                   "limitations":  "Using the same slogan does not establish that the campaign was equally effective in both countries. Market-specific audience research would be needed to determine how consumers responded to each version.",
                                   "artifact":  {

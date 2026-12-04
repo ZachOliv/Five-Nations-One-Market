@@ -10,6 +10,7 @@ import { FULL_AD_ANALYSES } from "@/lib/ad-analyses"
 import { CAMPAIGN_INTERPRETATION } from "@/lib/campaign-interpretation"
 import { SUPPLIED_CAMPAIGN_RESEARCH } from "@/lib/campaign-research"
 import { CAMPAIGN_VISUAL_READINGS } from "@/lib/campaign-visual-readings"
+import { CAMPAIGN_SCHOLARSHIP } from "@/lib/campaign-scholarship"
 import { SHORT_FORM_READINGS } from "@/lib/short-form-readings"
 import { SupportingEvidence } from "./supporting-evidence"
 import { CAMPAIGN_IMAGES } from "@/lib/campaign-images"
@@ -24,6 +25,7 @@ function Citation({ source }: { source: SourceRef }) {
 export function EraCard({ campaign }: { campaign: Campaign }) {
   const [expanded, setExpanded] = useState(false)
   const panelId = useId()
+  const scholarship = CAMPAIGN_SCHOLARSHIP[campaign.id]
   const reading = SHORT_FORM_READINGS[campaign.id]
   const contextSource = SUPPLIED_CAMPAIGN_RESEARCH[campaign.id]?.scholarship[0] ?? campaign.secondary ?? campaign.sources?.[0]
   const campaignImage = CAMPAIGN_IMAGES[campaign.id]
@@ -50,6 +52,7 @@ export function EraCard({ campaign }: { campaign: Campaign }) {
               {(research?.analysis ?? fullAnalysis?.analysis ?? campaign.analysis).split("\n\n").map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {scholarship && <p>{scholarship.text} <Citation source={scholarship.source} /></p>}
             </div>
             <h5 className="mt-4 font-serif text-lg text-navy">Main Themes</h5>
             <p className="mt-1 text-sm">{research?.themes ?? fullAnalysis?.themes ?? MANUFACTURERS[campaign.brand].themes}</p>
@@ -82,6 +85,7 @@ export function EraCard({ campaign }: { campaign: Campaign }) {
                       <>
                         <p>{CAMPAIGN_VISUAL_READINGS[campaign.id]}</p>
                         <p><Citation source={research?.artifact ?? campaign.artifact} /></p>
+                        {research?.sourceNote && <p className="text-muted-foreground">{research.sourceNote}</p>}
                       </>
                     )}
                     {label === "Historical and Cultural Context" && contextSource && <p><Citation source={contextSource} /></p>}
@@ -121,7 +125,6 @@ export function EraCard({ campaign }: { campaign: Campaign }) {
                 {campaign.secondary && <li>Scholarly context · <Citation source={campaign.secondary} /></li>}
                 {campaign.sources?.map((source) => <li key={source.url}>Primary context · <Citation source={source} /></li>)}
               </ul>
-              {research?.sourceNote && <p className="mt-2 text-muted-foreground">{research.sourceNote}</p>}
             </section>
           </div>
         </div>

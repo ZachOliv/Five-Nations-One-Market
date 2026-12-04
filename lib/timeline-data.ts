@@ -112,7 +112,7 @@ const PERIOD_NOTES: Partial<Record<string, string>> = {
   "1950s-Volvo": "Volvo began exporting cars commercially to the United States in 1955 and equipped selected Swedish models with the modern three-point safety belt in 1959.",
   "1964-Hyundai": "Hyundai Motor Company was founded in South Korea in 1967. It began selling cars in the United States in 1986.",
   "1973-Hyundai": "Hyundai developed the Pony in South Korea during the 1970s. Its first U.S. sales came in 1986.",
-  "1990s-Hyundai": "Contemporary reporting documents the 1992 return to “Cars That Make Sense.” Research needed to locate the original 1992 execution and confirm campaign-period figures.",
+  "1990s-Hyundai": "Contemporary reporting documents the 1992 return to “Cars That Make Sense.” The exhibit includes the contemporary report. The original 1992 execution and campaign-period figures remain unverified.",
 }
 
 export function getCoverage(period: Period, brand: Brand) {
@@ -126,7 +126,7 @@ export function getCoverage(period: Period, brand: Brand) {
     return { status: "Before U.S. entry", text: note ?? `${brand} entered the U.S. market in the ${Math.floor(manufacturer.usEntry / 10) * 10}s.`, source: manufacturer.source }
   }
   return {
-    status: "Research needed",
+    status: "Artifact unverified",
     text: note ?? "The exhibit has yet to verify an original campaign artifact for this brand and period.",
     source: key === "1990s-Hyundai"
       ? { label: "Los Angeles Times, contemporary report on the 1992 campaign", url: "https://www.latimes.com/archives/la-xpm-1992-09-30-fi-295-story.html" }

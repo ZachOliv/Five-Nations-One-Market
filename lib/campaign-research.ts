@@ -111,7 +111,7 @@ export const SUPPLIED_CAMPAIGN_RESEARCH: Partial<Record<string, SuppliedResearch
                              "imagery":  "The slogan encourages viewers to evaluate the vehicle\u0027s proportions and overall appearance. The relationship between the written claim and the vehicle\u0027s visual presentation is central to the advertisement\u0027s message.",
                              "audience":  "The advertisement appears to target consumers who viewed automobile styling as an important purchasing consideration and wanted their vehicles to reflect contemporary design preferences.",
                              "strategy":  "Ford attempted to differentiate its products through appearance during a period when American manufacturers competed heavily through vehicle styling and annual model changes.",
-                             "evidence":  "Historical Ford sales surrounding the 1959 model year would provide useful commercial context. However, the slogan\u0027s claim of superior beauty is subjective and cannot be established through sales figures alone.",
+                             "evidence":  "The exhibit retains a 1959 passenger-car registration total for Ford. The figure covers multiple models and describes the brand’s reach. The beauty claim belongs to the ad’s evaluative language.",
                              "significance":  "The advertisement reflects the growing importance of aesthetics and consumer identity within American automobile culture.",
                              "limitations":  "Sales figures could demonstrate consumer acceptance of Ford\u0027s products during this period, but additional consumer research would be necessary to determine whether styling was a primary reason for purchasing them.",
                              "artifact":  {
@@ -151,7 +151,7 @@ export const SUPPLIED_CAMPAIGN_RESEARCH: Partial<Record<string, SuppliedResearch
                          "strategy":  "Ford attempted to address increasing international competition by making quality a central part of its brand positioning. This represented an effort to compete through manufacturing improvements rather than relying entirely on styling or brand loyalty.",
                          "evidence":  "Historical market share data and scholarly research document the growing presence of Japanese manufacturers in the United States. Research by Lin, Chiou, and Liu also examines the relationship between product quality, gasoline prices, and Japanese automobile market share.",
                          "significance":  "The slogan demonstrates how changes in manufacturing and international competition influenced the language used in American automobile advertising.",
-                         "limitations":  "The campaign communicates Ford\u0027s commitment to quality, but the slogan itself does not establish that vehicle reliability improved. Warranty claims, defect rates, customer satisfaction surveys, and independent reliability studies would provide stronger evidence.",
+                         "limitations":  "The brochure puts quality at the center of Ford’s pitch. The exhibit has no comparable defect or warranty records that establish an improvement for the featured model.",
                          "artifact":  {
                                           "url":  "https://ponynsnake.com/wp-content/uploads/2023/07/access-1985_Ford_Mustang_brochure_AR_96_212010_18080.pdf#page=2",
                                           "label":  "1985 Ford Mustang Brochure, p. 2"

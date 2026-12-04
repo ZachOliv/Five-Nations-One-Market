@@ -6,7 +6,7 @@ const comparisons = [
     "1970s · Engineering and economy",
     "bmw-ultimate",
     "toyota-specialists",
-    "After the 1973 oil crisis, the U.S. annual average price of leaded regular gasoline rose from 38.8 to 53.2 cents per gallon between 1973 and 1974. That rise helps explain the appeal of Toyota’s emphasis on the practical costs of buying and running a car. Toyota’s newspaper ad puts the small car in a practical frame through reproduction-friendly pictures, price, and equipment details. “Specialists” makes size evidence of experience. BMW’s magazine execution shows the car in motion and uses “ultimate” to raise the stakes of the driving experience. Toyota gives a shopper reasons to compare costs and features, while BMW gives an enthusiast a reason to rank driving pleasure above other reasons to buy.",
+    "After the 1973 oil crisis, the U.S. annual average price of leaded regular gasoline rose from 38.8 to 53.2 cents per gallon between 1973 and 1974. That rise helps explain the appeal of Toyota’s emphasis on the practical costs of buying and running a car. Toyota’s newspaper ad puts the small car in a practical frame through reproduction-friendly pictures, price, and equipment details. “Specialists” makes size evidence of experience. BMW’s magazine execution shows the car in motion and uses “ultimate” to raise the stakes of the driving experience. The ads address different segments of the same market. Toyota’s newspaper layout gives a shopper prices and features to compare. BMW’s magazine image sells the experience of being behind the wheel.",
     { url: "https://www.eia.gov/totalenergy/data/annual/txt/ptb0524.html", label: "EIA, historical retail fuel prices" }
   ],
   [
