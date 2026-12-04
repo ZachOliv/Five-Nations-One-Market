@@ -1,57 +1,66 @@
-import { ExternalLink } from "lucide-react"
-import { BIBLIOGRAPHY, type BibliographyEntry } from "@/lib/timeline-data"
+import { BIBLIOGRAPHY, CAMPAIGNS, type SourceRef } from "@/lib/timeline-data"
+import { CAMPAIGN_UNIT_RECORDS } from "@/lib/campaign-unit-records"
+import { SUPPLIED_CAMPAIGN_RESEARCH } from "@/lib/campaign-research"
 
-const GROUPS: { type: BibliographyEntry["type"]; title: string }[] = [
-  { type: "archive", title: "Advertisement Archives & Collections" },
-  { type: "book", title: "Academic Sources" },
-  { type: "government", title: "Government & Historical Records" },
-  { type: "industry", title: "Industry Sources" },
+const research = Object.values(SUPPLIED_CAMPAIGN_RESEARCH).filter((entry) => entry !== undefined)
+const additionalSources = research.flatMap(({ additionalSources }) => additionalSources ?? [])
+const comparisonArtifacts = ["bmw-localization", "hyundai-globalization"].flatMap((id) => {
+  const entry = SUPPLIED_CAMPAIGN_RESEARCH[id]
+  return entry ? [entry.artifact] : []
+})
+
+function uniqueSources(sources: SourceRef[]) {
+  const seen = new Set<string>()
+  return sources.filter(({ url }) => {
+    const canonical = new URL(url)
+    canonical.searchParams.delete("utm_source")
+    canonical.pathname = canonical.pathname.replace(/\/$/, "")
+    const key = canonical.href
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
+const GROUPS = [
+  { title: "Vehicle sales and production records", sources: uniqueSources(
+    Object.values(CAMPAIGN_UNIT_RECORDS).flatMap((entry) => entry ? [entry.source] : []),
+  ) },
+  { title: "Original advertisements and commercials", sources: uniqueSources([
+    ...CAMPAIGNS.map(({ artifact }) => artifact),
+    ...comparisonArtifacts,
+    ...additionalSources.filter(({ kind }) => kind === "Original advertisement"),
+  ]) },
+  { title: "Scholarly research", sources: uniqueSources([
+    ...BIBLIOGRAPHY,
+    ...CAMPAIGNS.flatMap(({ secondary }) => secondary ? [secondary] : []),
+    ...research.flatMap(({ scholarship }) => scholarship),
+    ...additionalSources.filter(({ kind }) => kind === "Scholarly research"),
+  ]) },
+  { title: "Historical context and archives", sources: uniqueSources([
+    ...CAMPAIGNS.flatMap(({ sources, international }) => [
+      ...(sources ?? []),
+      ...(international ? [international.source] : []),
+    ]),
+    ...additionalSources.filter(({ kind }) => kind === "Primary context"),
+  ]) },
 ]
 
 export function SourcesSection() {
   return (
-    <section id="sources" aria-labelledby="sources-heading" className="border-t border-border bg-muted/40 py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-4">
-        <p className="text-xs font-medium uppercase tracking-[0.25em] text-signal">Sources and References</p>
-        <h2 id="sources-heading" className="mt-2 font-serif text-3xl text-navy md:text-4xl">
-          Bibliography
-        </h2>
-        <p className="mt-3 max-w-2xl text-pretty text-sm text-muted-foreground">
-          These are starting references for further research. Before publishing, confirm each
-          claim against the specific page, advertisement, or record you cite, and link directly to
-          the original advertisements you use. Edit this list in{" "}
-          <code className="rounded bg-background px-1">lib/timeline-data.ts</code>.
-        </p>
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
-          {GROUPS.map((group) => {
-            const entries = BIBLIOGRAPHY.filter((b) => b.type === group.type)
-            if (entries.length === 0) return null
-            return (
-              <div key={group.type}>
-                <h3 className="border-b border-border pb-2 font-serif text-xl text-navy">{group.title}</h3>
-                <ul className="mt-4 flex flex-col gap-3">
-                  {entries.map((entry) => (
-                    <li key={entry.citation} className="pl-6 -indent-6 text-sm leading-relaxed">
-                      {entry.url ? (
-                        <a
-                          href={entry.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-foreground underline decoration-border underline-offset-4 hover:text-navy hover:decoration-navy"
-                        >
-                          {entry.citation}
-                          <ExternalLink className="ml-1 inline size-3" aria-hidden="true" />
-                          <span className="sr-only">(opens in a new tab)</span>
-                        </a>
-                      ) : (
-                        entry.citation
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
+    <section id="sources" aria-labelledby="sources-heading" className="border-t border-border bg-muted/40 exhibit-section">
+      <div className="exhibit-container">
+        <h1 id="sources-heading" className="exhibit-heading text-navy">Sources and References</h1>
+        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">Find original ads, scholarly research, and historical sources and sales records used in the campaign analyses and international comparisons.</p>
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-3">
+          {GROUPS.map(({ title, sources }) => (
+            <details key={title} className="rounded-md border border-border bg-card p-4">
+              <summary className="cursor-pointer font-serif text-lg text-navy">{title} <span className="text-sm text-muted-foreground">({sources.length})</span></summary>
+              <ul className="mt-3 space-y-2 text-sm">
+                {sources.map((source) => <li key={source.url}><a className="underline underline-offset-4" href={source.url}>{source.label}</a></li>)}
+              </ul>
+            </details>
+          ))}
         </div>
       </div>
     </section>

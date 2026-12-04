@@ -139,3 +139,27 @@
 .era-reveal[data-visible="true"] {
   animation: era-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
+
+@utility exhibit-container {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+@utility exhibit-section {
+  @apply py-16 md:py-24;
+}
+
+@utility exhibit-heading {
+  @apply font-serif text-3xl md:text-4xl;
+}
+
+@utility exhibit-panel {
+  @apply rounded-lg border border-border bg-card text-card-foreground;
+}
+
+@utility exhibit-field {
+  @apply h-10 min-w-0 rounded-md border border-border bg-background px-3 text-sm text-foreground;
+}
+
+@utility exhibit-action {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2;
+}

@@ -1,277 +1,133 @@
 "use client"
 
-import Image from "next/image"
-import { useEffect, useId, useRef, useState } from "react"
-import { ChevronDown, Columns2, ExternalLink, Maximize2 } from "lucide-react"
+import { useId, useState } from "react"
+import Link from "next/link"
+import { ChevronDown, Columns2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
-import type { Era, EraStyle } from "@/lib/timeline-data"
+import { MANUFACTURERS, type Campaign, type SourceRef } from "@/lib/timeline-data"
+import { FULL_AD_ANALYSES } from "@/lib/ad-analyses"
+import { CAMPAIGN_INTERPRETATION } from "@/lib/campaign-interpretation"
+import { SUPPLIED_CAMPAIGN_RESEARCH } from "@/lib/campaign-research"
+import { CAMPAIGN_UNIT_RECORDS } from "@/lib/campaign-unit-records"
+import { CAMPAIGN_IMAGES } from "@/lib/campaign-images"
+import { MODEL_T_PHOTO } from "@/lib/vehicle-photos"
 import { AdSlot } from "./ad-slot"
-import { VideoSlot } from "./video-slot"
-import { useExhibit } from "./exhibit-provider"
+import { VehiclePhotoFigure } from "./vehicle-photo-figure"
 
-const STYLE: Record<
-  EraStyle,
-  { section: string; card: string; heading: string; year: string; image: string; rule: string }
-> = {
-  vintage: {
-    section: "bg-cream paper-texture",
-    card: "rounded-sm border-2 border-double border-charcoal/30 bg-[oklch(0.975_0.02_85)] shadow-[4px_4px_0_0_oklch(0.26_0.008_260/0.12)]",
-    heading: "font-serif italic",
-    year: "font-serif",
-    image: "sepia-[.35]",
-    rule: "border-charcoal/25",
-  },
-  midcentury: {
-    section: "bg-[oklch(0.975_0.012_85)]",
-    card: "rounded-2xl border border-navy/15 bg-card shadow-md shadow-navy/5",
-    heading: "font-serif",
-    year: "font-serif",
-    image: "",
-    rule: "border-navy/15",
-  },
-  modern: {
-    section: "bg-background",
-    card: "rounded-lg border border-border bg-card shadow-sm",
-    heading: "font-sans font-semibold tracking-tight",
-    year: "font-sans font-semibold tracking-tighter",
-    image: "",
-    rule: "border-border",
-  },
+function Citation({ source }: { source: SourceRef }) {
+  return <a className="text-navy underline underline-offset-4" href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
 }
 
-export function EraCard({ era, index }: { era: Era; index: number }) {
-  const { setActiveEraId, setCompareSide, openLightbox } = useExhibit()
+export function EraCard({ campaign }: { campaign: Campaign }) {
   const [expanded, setExpanded] = useState(false)
-  const [visible, setVisible] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
   const panelId = useId()
-  const style = STYLE[era.style]
-
-  useEffect(() => {
-    const el = sectionRef.current
-    if (!el) return
-    const reveal = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          reveal.disconnect()
-        }
-      },
-      { threshold: 0.08 },
-    )
-    const active = new IntersectionObserver(
-      ([entry]) => entry.isIntersecting && setActiveEraId(era.id),
-      { rootMargin: "-45% 0px -50% 0px" },
-    )
-    reveal.observe(el)
-    active.observe(el)
-    return () => {
-      reveal.disconnect()
-      active.disconnect()
-    }
-  }, [era.id, setActiveEraId])
-
-  const compareThis = () => {
-    setCompareSide(0, era.id)
-    document.getElementById("compare")?.scrollIntoView()
-  }
+  const unitRecord = CAMPAIGN_UNIT_RECORDS[campaign.id]
+  const campaignImage = CAMPAIGN_IMAGES[campaign.id]
+  const research = SUPPLIED_CAMPAIGN_RESEARCH[campaign.id]
+  const interpretation = CAMPAIGN_INTERPRETATION[campaign.id]
+  const fullAnalysis = FULL_AD_ANALYSES[campaign.id]
 
   return (
-    <section
-      ref={sectionRef}
-      id={`era-${era.id}`}
-      aria-labelledby={`era-title-${era.id}`}
-      className={cn("relative py-14 md:py-20", style.section)}
-    >
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-[160px_1fr] md:gap-10">
-        <div className="md:sticky md:top-36 md:self-start">
-          <p className="text-xs font-medium uppercase tracking-[0.25em] text-signal">
-            Stop {String(index + 1).padStart(2, "0")}
-          </p>
-          <p className={cn("text-5xl leading-none text-navy md:text-6xl", style.year)}>{era.label}</p>
-        </div>
-
-        <article
-          data-visible={visible}
-          className={cn("era-reveal overflow-hidden", style.card)}
-        >
-          <button
-            type="button"
-            onClick={() =>
-              openLightbox({
-                src: era.illustration.src,
-                alt: era.illustration.alt,
-                caption: "Illustrative image created for this exhibit. Not a historical advertisement.",
-              })
-            }
-            className="group relative block aspect-[21/8] w-full overflow-hidden"
-            aria-label={`Enlarge illustration: ${era.illustration.alt}`}
-          >
-            <Image
-              src={era.illustration.src}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 900px, 100vw"
-              className={cn("object-cover transition-transform duration-500 group-hover:scale-[1.03]", style.image)}
-            />
-            <span className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent" />
-            <span className="absolute bottom-2 left-3 text-[11px] text-white/90">
-              Illustration, not a historical ad
-            </span>
-            <span className="absolute right-3 bottom-2 flex size-7 items-center justify-center rounded-full bg-background/90 text-foreground">
-              <Maximize2 className="size-3.5" aria-hidden="true" />
-            </span>
-          </button>
-
-          <div className="flex flex-col gap-6 p-5 md:p-8">
-            <header className="flex flex-col gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {era.manufacturers.map((m) => (
-                  <Badge key={m} variant="secondary" className="border border-navy/15">
-                    {m}
-                  </Badge>
-                ))}
-              </div>
-              <h3 id={`era-title-${era.id}`} className={cn("text-balance text-2xl text-navy md:text-3xl", style.heading)}>
-                {era.title}
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                <span className="font-medium text-foreground">Campaign:</span> {era.campaign}
-              </p>
-            </header>
-
-            <div className="grid gap-6 md:grid-cols-[1fr_220px]">
-              <div className="flex flex-col gap-5">
-                <SloganBlock era={era} />
-                <p className="text-pretty leading-relaxed">{era.summary}</p>
-                <dl className={cn("grid gap-3 border-t pt-4 text-sm sm:grid-cols-2", style.rule)}>
-                  <div>
-                    <dt className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Target audience</dt>
-                    <dd className="mt-1">{era.targetAudience}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Core message</dt>
-                    <dd className="mt-1">{era.coreMessage}</dd>
-                  </div>
-                </dl>
-              </div>
-              <AdSlot era={era} />
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                aria-expanded={expanded}
-                aria-controls={panelId}
-                onClick={() => setExpanded((v) => !v)}
-                className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-              >
-                {expanded ? "Hide analysis" : "Read the full analysis"}
-                <ChevronDown
-                  className={cn("size-4 transition-transform", expanded && "rotate-180")}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                type="button"
-                onClick={compareThis}
-                className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-background px-4 text-sm font-medium transition-colors hover:bg-secondary"
-              >
-                <Columns2 className="size-4" aria-hidden="true" />
-                Compare this ad
-              </button>
-            </div>
-
-            <div
-              id={panelId}
-              className={cn(
-                "grid transition-[grid-template-rows] duration-500 ease-out",
-                expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-              )}
-              inert={!expanded}
-            >
-              <div className="overflow-hidden">
-                <div className={cn("flex flex-col gap-6 border-t pt-6", style.rule)}>
-                  <AnalysisBlock title="Historical background" body={era.background} />
-                  <AnalysisBlock title="Marketing strategy" body={era.strategy} />
-                  <AnalysisBlock title="American culture & consumer preferences" body={era.culture} />
-                  <div className="rounded-md border-l-4 border-signal bg-signal/5 p-4">
-                    <h4 className="text-xs font-semibold uppercase tracking-widest text-signal">
-                      Advertising claims vs. the actual vehicle
-                    </h4>
-                    <p className="mt-2 text-pretty leading-relaxed">{era.claimsVsReality}</p>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                      Television commercial
-                    </h4>
-                    <VideoSlot era={era} />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                      Sources for this stop
-                    </h4>
-                    <ul className="flex flex-col gap-1.5 text-sm">
-                      {era.sources.map((s) => (
-                        <li key={s.label}>
-                          {s.url ? (
-                            <a
-                              href={s.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-navy underline underline-offset-4 hover:text-signal"
-                            >
-                              {s.label}
-                              <ExternalLink className="size-3" aria-hidden="true" />
-                              <span className="sr-only">(opens in a new tab)</span>
-                            </a>
-                          ) : (
-                            <span>{s.label}</span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <section id={campaign.id} aria-labelledby={`title-${campaign.id}`} className="exhibit-container scroll-mt-36 py-4">
+      <article className="exhibit-panel overflow-hidden">
+        <div className="flex flex-col gap-5 p-5 md:p-8">
+          <header>
+            <Badge variant="secondary">{campaign.brand} · {MANUFACTURERS[campaign.brand].country}</Badge>
+            <p className="mt-2 text-sm text-muted-foreground">{campaign.date} · {campaign.market}</p>
+            <h4 id={`title-${campaign.id}`} className="mt-2 border-l-4 border-navy pl-4 font-serif text-2xl text-navy md:text-3xl">“{campaign.slogan}”</h4>
+          </header>
+          <div className="grid items-start gap-4 md:grid-cols-[1fr_240px]">
+            <p className="text-pretty leading-relaxed">{campaign.positioning}</p>
+            <AdSlot artifact={campaign.artifact} />
           </div>
-        </article>
-      </div>
+          <section>
+            <h5 className="font-serif text-xl text-navy">Campaign Analysis</h5>
+            <div className="mt-2 space-y-3 text-pretty leading-relaxed">
+              {(research?.analysis ?? fullAnalysis?.analysis ?? campaign.analysis).split("\n\n").map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <h5 className="mt-4 font-serif text-lg text-navy">Main Themes</h5>
+            <p className="mt-1 text-sm">{research?.themes ?? fullAnalysis?.themes ?? MANUFACTURERS[campaign.brand].themes}</p>
+          </section>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" aria-expanded={expanded} aria-controls={panelId} onClick={() => setExpanded(!expanded)}
+              className="exhibit-action border-primary bg-primary text-primary-foreground hover:bg-primary/90">
+              {expanded ? "Hide supporting analysis" : "Show supporting analysis"}
+              <ChevronDown className={cn("size-4 transition-transform", expanded && "rotate-180")} aria-hidden="true" />
+            </button>
+            <Link href={"/compare?campaign=" + campaign.id} className="exhibit-action border-border bg-background hover:bg-muted">
+              <Columns2 className="size-4" aria-hidden="true" /> Compare this campaign
+            </Link>
+          </div>
+          <div id={panelId} hidden={!expanded} className="space-y-5 border-t border-border pt-5">
+            <dl className="grid gap-5 sm:grid-cols-2">
+              {[
+                ["Historical and Cultural Context", research?.background ?? campaign.background],
+                ["Language and Rhetoric", research?.rhetoric ?? campaign.analysis],
+                ["Imagery and Visual Communication", research?.imagery ?? campaign.imagery],
+                ["Intended Audience", research?.audience ?? campaign.targetAudience],
+                ["Competitive Strategy", research?.strategy ?? campaign.strategy],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt className="font-serif text-lg text-navy">{label}</dt>
+                  <dd className="mt-1 text-pretty text-sm leading-relaxed">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {campaign.international && (
+              <section className="text-sm leading-relaxed">
+                <h5 className="font-serif text-lg text-navy">Domestic and International Comparison</h5>
+                <p className="my-1">{campaign.international.analysis}</p>
+                <Citation source={campaign.international.source} />
+                {(campaign.id === "bmw-ultimate" || campaign.id === "hyundai-next") && (
+                  <Link className="ml-3 underline underline-offset-4" href={"/compare#" + (campaign.id === "bmw-ultimate" ? "bmw-localization" : "hyundai-globalization")}>
+                    Read the international comparison
+                  </Link>
+                )}
+              </section>
+            )}
+            <div className="grid gap-5 text-sm leading-relaxed sm:grid-cols-2">
+              <section>
+                <h5 className="font-serif text-lg text-navy">Historical Significance</h5>
+                <p className="mt-1">{research?.significance ?? interpretation?.significance}</p>
+              </section>
+              <section>
+                <h5 className="font-serif text-lg text-navy">Interpretive Limitations</h5>
+                <p className="mt-1">{research?.limitations ?? interpretation?.limitations}</p>
+              </section>
+            </div>
+            <section className="exhibit-panel p-4 text-sm leading-relaxed sm:p-5">
+              <h5 className="font-serif text-lg text-navy">Vehicle Sales and Production</h5>
+              {unitRecord && (
+                <>
+                  <p className="mt-2 text-lg font-semibold tabular-nums text-navy">
+                    {unitRecord.qualifier && unitRecord.qualifier + " "}{unitRecord.units.toLocaleString("en-US")}
+                  </p>
+                  <p className="font-medium">{unitRecord.measure} · {unitRecord.period}</p>
+                  <p className="mt-1 text-muted-foreground">{unitRecord.scope}</p>
+                  <p className="mt-2"><Citation source={unitRecord.source} /></p>
+                </>
+              )}
+              <p className="mt-2 text-muted-foreground">The available records do not establish how many sales resulted from this campaign.</p>
+            </section>
+            <section className="text-sm leading-relaxed">
+              <h5 className="mb-2 font-serif text-lg text-navy">Sources</h5>
+              <ul className="grid gap-1">
+                <li>Original advertisement · <Citation source={research?.artifact ?? campaign.artifact} /></li>
+                {research?.scholarship.map((source) => <li key={source.url}>Scholarly research · <Citation source={source} /></li>)}
+                {research?.additionalSources?.map((source) => <li key={source.url}>{source.kind} · <Citation source={source} /></li>)}
+                {campaign.secondary && <li>Scholarly context · <Citation source={campaign.secondary} /></li>}
+                {campaign.sources?.map((source) => <li key={source.url}>Primary context · <Citation source={source} /></li>)}
+              </ul>
+              {research?.sourceNote && <p className="mt-2 text-muted-foreground">{research.sourceNote}</p>}
+            </section>
+          </div>
+        </div>
+        {campaign.id === "ford-universal" && <VehiclePhotoFigure photo={MODEL_T_PHOTO} />}
+        {campaignImage && <VehiclePhotoFigure photo={campaignImage} campaignImage />}
+      </article>
     </section>
-  )
-}
-
-function SloganBlock({ era }: { era: Era }) {
-  if (!era.slogan) {
-    return (
-      <p className="rounded-md border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">
-        No single slogan is attributed here. Add one from your primary source in{" "}
-        <code className="rounded bg-muted px-1">lib/timeline-data.ts</code>.
-      </p>
-    )
-  }
-  return (
-    <figure className="border-l-4 border-navy pl-4">
-      <p className="font-serif text-2xl text-navy md:text-3xl">{`\u201C${era.slogan.text}\u201D`}</p>
-      <figcaption className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        <span>{era.slogan.attribution}</span>
-        {era.slogan.status === "verify" && (
-          <Badge variant="outline" className="border-signal/40 text-signal">
-            Verify with source
-          </Badge>
-        )}
-      </figcaption>
-    </figure>
-  )
-}
-
-function AnalysisBlock({ title, body }: { title: string; body: string }) {
-  return (
-    <div>
-      <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{title}</h4>
-      <p className="mt-2 text-pretty leading-relaxed">{body}</p>
-    </div>
   )
 }

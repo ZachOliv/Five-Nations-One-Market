@@ -1,6 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
+import { publicAssetPath } from '@/lib/public-asset-path'
+import { EXHIBIT_TITLE } from '@/lib/timeline-data'
+import { ExhibitProvider } from "@/components/exhibit/exhibit-provider"
+import { Lightbox } from "@/components/exhibit/lightbox"
+import { SiteNavigation } from "@/components/exhibit/site-navigation"
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -11,17 +16,17 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Selling the American Dream: The Evolution of Automobile Advertising and Slogans',
+  title: EXHIBIT_TITLE,
   description:
-    'An interactive Digital Humanities exhibit tracing how American automobile advertising and slogans evolved from the 1920s to today, from the Model T to electric vehicles.',
+    'A historical exhibit on slogans, brand identity, and U.S. advertising from Ford, BMW, Toyota, Volvo, and Hyundai across a century.',
   generator: 'v0.app',
   icons: {
     icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: publicAssetPath('/icon-light-32x32.png'), media: '(prefers-color-scheme: light)' },
+      { url: publicAssetPath('/icon-dark-32x32.png'), media: '(prefers-color-scheme: dark)' },
+      { url: publicAssetPath('/icon.svg'), type: 'image/svg+xml' },
     ],
-    apple: '/apple-icon.png',
+    apple: publicAssetPath('/apple-icon.png'),
   },
 }
 
@@ -38,8 +43,18 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <ExhibitProvider>
+          <SiteNavigation />
+          {children}
+          <footer className="bg-charcoal py-8 text-sm text-white/70">
+            <div className="exhibit-container flex flex-col gap-2 md:flex-row md:justify-between">
+              <p className="font-serif italic text-white">Five Nations, One Market</p>
+              <p>A Digital Humanities exhibit. Advertisements remain the property of their respective rights holders.</p>
+            </div>
+          </footer>
+          <Lightbox />
+        </ExhibitProvider>
+        {process.env.NODE_ENV === 'production' && process.env.GITHUB_PAGES !== 'true' && <Analytics />}
       </body>
     </html>
   )

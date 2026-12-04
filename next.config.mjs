@@ -1,12 +1,15 @@
 /** @type {import('next').NextConfig} */
+const pages = process.env.GITHUB_PAGES === 'true'
+
 const nextConfig = {
+  ...(pages ? { output: 'export', basePath: process.env.NEXT_PUBLIC_BASE_PATH || '', trailingSlash: true } : {}),
   typescript: {
     ignoreBuildErrors: true,
   },
   images: {
     unoptimized: true,
   },
-  async headers() {
+  ...(!pages && { async headers() {
     return [
       {
         source: '/(.*)',
@@ -18,7 +21,7 @@ const nextConfig = {
         ],
       },
     ]
-  },
+  } }),
 }
 
 export default nextConfig

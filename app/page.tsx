@@ -1,37 +1,40 @@
-import { ExhibitProvider } from "@/components/exhibit/exhibit-provider"
+import Link from "next/link"
 import { Hero } from "@/components/exhibit/hero"
 import { IntroductionSection } from "@/components/exhibit/introduction-section"
-import { TimelineNav } from "@/components/exhibit/timeline-nav"
-import { TimelineSection } from "@/components/exhibit/timeline-section"
-import { ComparisonSection } from "@/components/exhibit/comparison-section"
-import { ShortFormsSection } from "@/components/exhibit/short-forms-section"
 import { ConclusionSection } from "@/components/exhibit/conclusion-section"
-import { SourcesSection } from "@/components/exhibit/sources-section"
-import { Lightbox } from "@/components/exhibit/lightbox"
+import { LegacyExhibitLinks } from "@/components/exhibit/legacy-exhibit-links"
+
+const destinations = [
+  { href: "/timeline", title: "Advertising timeline", description: "Browse original campaigns by era and filter by manufacturer." },
+  { href: "/compare", title: "Compare advertisements", description: "Read two campaigns side by side." },
+  { href: "/slogans", title: "Slogans", description: "See how short phrases make different promises." },
+  { href: "/sources", title: "Sources", description: "Find advertisements, historical research, and datasets." },
+]
 
 export default function Page() {
   return (
-    <ExhibitProvider>
+    <>
+      <LegacyExhibitLinks />
       <Hero />
       <main>
-        <TimelineNav />
+        <section className="pt-12 pb-6 md:pt-16" aria-labelledby="explore-heading">
+          <div className="exhibit-container">
+            <h2 id="explore-heading" className="exhibit-heading text-navy">Explore the exhibit</h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {destinations.map(({ href, title, description }) => (
+                <li key={href} className="exhibit-panel">
+                  <Link href={href} className="block h-full rounded-lg p-5 hover:bg-muted/60">
+                    <h3 className="font-serif text-xl text-navy">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
         <IntroductionSection />
-        <TimelineSection />
-        <ComparisonSection />
-        <ShortFormsSection />
         <ConclusionSection />
-        <SourcesSection />
       </main>
-      <footer className="bg-charcoal py-8 text-sm text-white/70">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 md:flex-row md:justify-between">
-          <p className="font-serif italic text-white">Selling the American Dream</p>
-          <p>
-            A Digital Humanities exhibit. Advertisements remain the property of their respective
-            rights holders. Illustrations are not historical advertisements.
-          </p>
-        </div>
-      </footer>
-      <Lightbox />
-    </ExhibitProvider>
+    </>
   )
 }
