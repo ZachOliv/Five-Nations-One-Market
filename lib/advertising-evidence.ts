@@ -104,7 +104,7 @@ export const AD_EVIDENCE: Partial<Record<string, Evidence[]>> = {
     observation("Annual unemployment", "5.8% in 2008 and 9.3% in 2009", "Percent of the civilian labor force", "United States",
       "The rise in unemployment gives context to an offer designed to reduce the financial risk of job loss.",
       "National annual estimates from the Current Population Survey, without purchaser-level employment information.",
-      "BLS, Monthly Labor Review, April 2010", "https://www.bls.gov/opub/mlr/2010/04/cls1004.pdf#page=14"),
+      "BLS, Monthly Labor Review, April 2010", "https://www.bls.gov/opub/mlr/2010/04/cls1004.pdf#page=16"),
     observation("Hyundai share of light-vehicle sales", "3.04% in 2008 and 4.18% in 2009", "Percent of calendar-year U.S. light-vehicle sales", "United States",
       "Hyundai volume rose while the overall market contracted, so both movements contributed to the share increase.",
       "Hyundai brand counts divided by the sum of BEA’s unadjusted monthly light-vehicle totals. This comparison does not control for pricing, incentives, or competitors.",

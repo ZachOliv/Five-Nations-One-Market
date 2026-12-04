@@ -8,7 +8,7 @@ const sections: Partial<Record<string, string>> = {
   timeline: "/timeline",
   "era-1959": "/timeline/1950s",
   compare: "/compare",
-  "market-performance": "/market-data",
+  "market-performance": "/timeline",
   "short-forms": "/slogans#short-forms",
   sources: "/sources#sources",
 }

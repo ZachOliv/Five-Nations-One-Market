@@ -9,7 +9,6 @@ import { MANUFACTURERS, type Campaign, type SourceRef } from "@/lib/timeline-dat
 import { FULL_AD_ANALYSES } from "@/lib/ad-analyses"
 import { CAMPAIGN_INTERPRETATION } from "@/lib/campaign-interpretation"
 import { SUPPLIED_CAMPAIGN_RESEARCH } from "@/lib/campaign-research"
-import { CAMPAIGN_UNIT_RECORDS } from "@/lib/campaign-unit-records"
 import { CAMPAIGN_VISUAL_READINGS } from "@/lib/campaign-visual-readings"
 import { SHORT_FORM_READINGS } from "@/lib/short-form-readings"
 import { SupportingEvidence } from "./supporting-evidence"
@@ -25,7 +24,6 @@ function Citation({ source }: { source: SourceRef }) {
 export function EraCard({ campaign }: { campaign: Campaign }) {
   const [expanded, setExpanded] = useState(false)
   const panelId = useId()
-  const unitRecord = CAMPAIGN_UNIT_RECORDS[campaign.id]
   const reading = SHORT_FORM_READINGS[campaign.id]
   const contextSource = SUPPLIED_CAMPAIGN_RESEARCH[campaign.id]?.scholarship[0] ?? campaign.secondary ?? campaign.sources?.[0]
   const campaignImage = CAMPAIGN_IMAGES[campaign.id]
@@ -114,20 +112,6 @@ export function EraCard({ campaign }: { campaign: Campaign }) {
               </section>
             </div>
             <SupportingEvidence campaignId={campaign.id} />
-            <section className="exhibit-panel p-4 text-sm leading-relaxed sm:p-5">
-              <h5 className="font-serif text-lg text-navy">Vehicle Sales and Production</h5>
-              {unitRecord && (
-                <>
-                  <p className="mt-2 text-lg font-semibold tabular-nums text-navy">
-                    {unitRecord.qualifier && unitRecord.qualifier + " "}{unitRecord.units.toLocaleString("en-US")}
-                  </p>
-                  <p className="font-medium">{unitRecord.measure} · {unitRecord.period}</p>
-                  <p className="mt-1 text-muted-foreground">{unitRecord.scope}</p>
-                  <p className="mt-2"><Citation source={unitRecord.source} /></p>
-                </>
-              )}
-              <p className="mt-2 text-muted-foreground">The available records do not establish how many sales resulted from this campaign.</p>
-            </section>
             <section className="text-sm leading-relaxed">
               <h5 className="mb-2 font-serif text-lg text-navy">Sources</h5>
               <ul className="grid gap-1">

@@ -6,7 +6,8 @@ const comparisons = [
     "1970s · Engineering and economy",
     "bmw-ultimate",
     "toyota-specialists",
-    "Both campaigns appeared after the 1973 oil crisis made ownership costs more visible. Toyota’s newspaper ad puts the small car in a practical frame through reproduction-friendly pictures, price, and equipment details. “Specialists” makes size evidence of experience. BMW’s magazine execution shows the car in motion and uses “ultimate” to raise the stakes of the driving experience. Toyota gives a shopper reasons to compare costs and features, while BMW gives an enthusiast a reason to rank driving pleasure above other reasons to buy."
+    "After the 1973 oil crisis, the U.S. annual average price of leaded regular gasoline rose from 38.8 to 53.2 cents per gallon between 1973 and 1974. That rise helps explain the appeal of Toyota’s emphasis on the practical costs of buying and running a car. Toyota’s newspaper ad puts the small car in a practical frame through reproduction-friendly pictures, price, and equipment details. “Specialists” makes size evidence of experience. BMW’s magazine execution shows the car in motion and uses “ultimate” to raise the stakes of the driving experience. Toyota gives a shopper reasons to compare costs and features, while BMW gives an enthusiast a reason to rank driving pleasure above other reasons to buy.",
+    { url: "https://www.eia.gov/totalenergy/data/annual/txt/ptb0524.html", label: "EIA, historical retail fuel prices" }
   ],
   [
     "1980s · Quality and value",
@@ -24,7 +25,8 @@ const comparisons = [
     "2000s · Entertainment and purchase risk",
     "bmw-hire",
     "hyundai-assurance",
-    "The two campaigns bookend a decade in which digital video gave advertisers new ways to hold attention and the recession gave buyers reasons to delay a purchase. BMW’s films use pursuit and the driver’s point of view to make the car part of a story viewers choose to watch. Hyundai’s television spot puts the return offer at the center. “Assurance” gives a practical policy an emotional name. The contrast shows how different barriers can shape an ad: BMW needed to earn attention, while Hyundai addressed the financial risk of saying yes."
+    "The two campaigns bookend a decade in which digital video gave advertisers new ways to hold attention and the recession gave buyers reasons to delay a purchase. BMW’s films use pursuit and the driver’s point of view to make the car part of a story viewers choose to watch. U.S. annual unemployment rose from 5.8% in 2008 to 9.3% in 2009. Hyundai’s television spot puts the return offer at the center, giving the fear of losing a job a concrete answer. “Assurance” gives a practical policy an emotional name. The contrast shows how different barriers can shape an ad: BMW needed to earn attention, while Hyundai addressed the financial risk of saying yes.",
+    { url: "https://www.bls.gov/opub/mlr/2010/04/cls1004.pdf#page=16", label: "BLS, annual employment status" }
   ],
   [
     "2010s · Mobility and protection",
@@ -45,10 +47,11 @@ export function PeriodComparisons() {
     <section aria-labelledby="period-comparisons">
       <h2 id="period-comparisons" className="exhibit-heading text-navy">Different Appeals in the Same U.S. Market</h2>
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        {comparisons.map(([title, first, second, analysis]) => (
+        {comparisons.map(([title, first, second, analysis, evidence]) => (
           <article key={title} className="exhibit-panel p-5">
             <h3 className="font-serif text-xl text-navy">{title}</h3>
             <p className="mt-3 leading-relaxed">{analysis}</p>
+            {evidence && <a className="mt-2 inline-block text-sm underline underline-offset-4" href={evidence.url}>{evidence.label}</a>}
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
               {[first, second].map((id) => {
                 const campaign = CAMPAIGNS.find((entry) => entry.id === id)

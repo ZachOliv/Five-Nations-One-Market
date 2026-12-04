@@ -8,7 +8,6 @@ const destinations = [
   { href: "/timeline", title: "Advertising timeline", description: "Browse original campaigns by era and filter by manufacturer." },
   { href: "/compare", title: "Compare advertisements", description: "Read two campaigns side by side." },
   { href: "/slogans", title: "Slogans", description: "See how short phrases make different promises." },
-  { href: "/market-data", title: "Market Data", description: "Explore sourced U.S. sales, market share, and campaign dates." },
   { href: "/conclusion", title: "Conclusion", description: "Read the findings across manufacturers and eras." },
   { href: "/sources", title: "Sources", description: "Find advertisements, historical research, and datasets." },
 ]

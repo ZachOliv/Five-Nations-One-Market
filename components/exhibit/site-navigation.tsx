@@ -8,7 +8,6 @@ const pages = [
   { href: "/timeline", label: "Timeline" },
   { href: "/compare", label: "Compare" },
   { href: "/slogans", label: "Slogans" },
-  { href: "/market-data", label: "Market Data" },
   { href: "/conclusion", label: "Conclusion" },
   { href: "/sources", label: "Sources" },
 ]
