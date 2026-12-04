@@ -1,3 +1,4 @@
+import { PeriodComparisons } from "./period-comparisons"
 import { ADDITIONAL_CAMPAIGN_RESEARCH } from "@/lib/additional-campaign-research"
 import { EXHIBIT_RESEARCH } from "@/lib/exhibit-research"
 import { ResearchParagraphs } from "./research-paragraphs"
@@ -31,6 +32,7 @@ export function BrandComparisonResearch() {
         </div>
         <ResearchParagraphs text={EXHIBIT_RESEARCH.brandIdentityNote} className="mt-5 max-w-4xl space-y-4 leading-relaxed" />
       </section>
+      <PeriodComparisons />
       <section aria-labelledby="international">
         <h2 id="international" className="exhibit-heading text-navy">International Comparisons</h2>
         <div className="mt-5 grid gap-4">

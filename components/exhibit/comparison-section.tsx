@@ -60,8 +60,8 @@ function ComparisonSection({ initialCampaign }: { initialCampaign?: string }) {
         <div className="mt-8 exhibit-panel overflow-hidden">
           <div className="grid grid-cols-2 divide-x divide-border">
             {campaigns.map((campaign, side) => (
-              <div key={side} className="flex min-w-0 flex-col gap-3 p-3 sm:p-6">
-                <p className="text-xs font-semibold text-signal">{campaign.brand} · {campaign.date}</p>
+              <div key={side} data-manufacturer={campaign.brand} className="flex min-w-0 flex-col gap-3 p-3 sm:p-6">
+                <p className="manufacturer-text text-xs font-semibold">{campaign.brand} · {campaign.date}</p>
                 <h2 className="font-serif text-lg text-navy sm:text-xl">“{campaign.slogan}”</h2>
                 <p className="text-xs text-muted-foreground">{campaign.market}</p>
                 <AdSlot artifact={campaign.artifact} />

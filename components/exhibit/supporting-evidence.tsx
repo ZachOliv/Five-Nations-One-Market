@@ -7,7 +7,7 @@ export function SupportingEvidence({ campaignId }: { campaignId: string }) {
 
   return (
     <section className="exhibit-panel p-4 sm:p-5">
-      <h6 className="font-serif text-base text-navy">Quantitative evidence</h6>
+      <h5 className="font-serif text-lg text-navy">Supporting Evidence</h5>
       <ul className="mt-3 space-y-4">
         {evidence.map((item) => (
           <li key={item.measure} className="text-sm leading-relaxed">
@@ -23,7 +23,7 @@ export function SupportingEvidence({ campaignId }: { campaignId: string }) {
           </li>
         ))}
       </ul>
-      <Link href={"/advertising-effectiveness?campaign=" + campaignId} className="mt-4 inline-block text-sm font-medium text-navy underline underline-offset-4">
+      <Link href="/market-data" className="mt-4 inline-block text-sm font-medium text-navy underline underline-offset-4">
         Explore sales and market context
       </Link>
     </section>

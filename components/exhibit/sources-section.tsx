@@ -1,13 +1,21 @@
-import { BIBLIOGRAPHY, CAMPAIGNS, type SourceRef } from "@/lib/timeline-data"
+import { BIBLIOGRAPHY, CAMPAIGNS, MANUFACTURERS, type SourceRef } from "@/lib/timeline-data"
 import { CAMPAIGN_UNIT_RECORDS } from "@/lib/campaign-unit-records"
 import { SUPPLIED_CAMPAIGN_RESEARCH } from "@/lib/campaign-research"
+import { MARKET_ENTRY } from "@/lib/market-entry"
+import { BRAND_DATASETS, MARKET_EVENTS } from "@/lib/advertising-performance"
+import { MARKET_SOURCE } from "@/lib/market-data"
+import { AD_EVIDENCE } from "@/lib/advertising-evidence"
+import { artifactNote, citationNote } from "@/lib/source-annotations"
 
 const research = Object.values(SUPPLIED_CAMPAIGN_RESEARCH).filter((entry) => entry !== undefined)
-const additionalSources = research.flatMap(({ additionalSources }) => additionalSources ?? [])
-const comparisonArtifacts = ["bmw-localization", "hyundai-globalization"].flatMap((id) => {
-  const entry = SUPPLIED_CAMPAIGN_RESEARCH[id]
-  return entry ? [entry.artifact] : []
-})
+const additional = research.flatMap(({ additionalSources }) => additionalSources ?? [])
+const artifacts = [
+  ...CAMPAIGNS.map(({ artifact }) => artifact),
+  ...research.map(({ artifact }) => artifact),
+  ...additional.filter(({ kind }) => kind === "Original advertisement"),
+]
+const marketEntrySources = MARKET_ENTRY.flatMap(({ milestones }) => milestones.map(({ source }) => source))
+const artifactNotes = new Map(CAMPAIGNS.map(({ id, artifact }) => [artifact.url, artifactNote(id)]))
 
 function uniqueSources(sources: SourceRef[]) {
   const seen = new Set<string>()
@@ -15,52 +23,80 @@ function uniqueSources(sources: SourceRef[]) {
     const canonical = new URL(url)
     canonical.searchParams.delete("utm_source")
     canonical.pathname = canonical.pathname.replace(/\/$/, "")
-    const key = canonical.href
-    if (seen.has(key)) return false
-    seen.add(key)
+    if (seen.has(canonical.href)) return false
+    seen.add(canonical.href)
     return true
   })
 }
 
 const GROUPS = [
-  { title: "Vehicle sales and production records", sources: uniqueSources(
-    Object.values(CAMPAIGN_UNIT_RECORDS).flatMap((entry) => entry ? [entry.source] : []),
-  ) },
-  { title: "Original advertisements and commercials", sources: uniqueSources([
-    ...CAMPAIGNS.map(({ artifact }) => artifact),
-    ...comparisonArtifacts,
-    ...additionalSources.filter(({ kind }) => kind === "Original advertisement"),
-  ]) },
-  { title: "Scholarly research", sources: uniqueSources([
+  { title: "Primary Sources and Original Advertisements", sources: artifacts },
+  { title: "Scholarly and Academic Secondary Sources", sources: [
     ...BIBLIOGRAPHY,
     ...CAMPAIGNS.flatMap(({ secondary }) => secondary ? [secondary] : []),
     ...research.flatMap(({ scholarship }) => scholarship),
-    ...additionalSources.filter(({ kind }) => kind === "Scholarly research"),
-  ]) },
-  { title: "Historical context and archives", sources: uniqueSources([
+    ...additional.filter(({ kind }) => kind === "Scholarly research"),
+  ] },
+  { title: "Historical and Cultural Research", sources: [
+    ...MARKET_EVENTS.map(({ source }) => source),
+    ...Object.values(AD_EVIDENCE).flatMap((entries) => (entries ?? []).map(({ source: label, url }) => ({ label, url }))),
+  ] },
+  { title: "Sales and Production Data", sources: [
+    ...Object.values(CAMPAIGN_UNIT_RECORDS).flatMap((entry) => entry ? [entry.source] : []),
+    ...BRAND_DATASETS.flatMap(({ sources }) => sources),
+    ...additional.filter(({ kind }) => kind === "Quantitative evidence"),
+    MARKET_SOURCE,
+  ] },
+  { title: "Manufacturer Archives and Market Entry", sources: [
+    ...marketEntrySources,
+    ...Object.values(MANUFACTURERS).map(({ source }) => source),
     ...CAMPAIGNS.flatMap(({ sources, international }) => [
       ...(sources ?? []),
       ...(international ? [international.source] : []),
     ]),
-    ...additionalSources.filter(({ kind }) => kind === "Primary context"),
-  ]) },
+    ...additional.filter(({ kind }) => kind === "Primary context"),
+  ] },
 ]
+
+function BibliographyEntry({ source }: { source: SourceRef }) {
+  const citation = citationNote(source)
+  const note = citation?.note ?? artifactNotes.get(source.url)
+  return (
+    <li className="leading-relaxed">
+      {citation ? (
+        <p>
+          {citation.author && citation.author + " "}
+          <a href={source.url} className="underline underline-offset-4">
+            {citation.book ? <cite>{citation.title}</cite> : <>“{citation.title}”</>}
+          </a>
+          {citation.publication && <> <cite>{citation.publication}</cite>,</>}
+          {citation.details && " " + citation.details}
+        </p>
+      ) : <a className="underline underline-offset-4" href={source.url}>{source.label}</a>}
+      {note && <p className="mt-1 text-muted-foreground">{note}</p>}
+    </li>
+  )
+}
 
 export function SourcesSection() {
   return (
     <section id="sources" aria-labelledby="sources-heading" className="border-t border-border bg-muted/40 exhibit-section">
       <div className="exhibit-container">
         <h1 id="sources-heading" className="exhibit-heading text-navy">Sources and References</h1>
-        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">Find original ads, scholarly research, and historical sources and sales records used in the campaign analyses and international comparisons.</p>
-        <div className="mt-8 grid items-start gap-6 lg:grid-cols-3">
-          {GROUPS.map(({ title, sources }) => (
-            <details key={title} className="rounded-md border border-border bg-card p-4">
-              <summary className="cursor-pointer font-serif text-lg text-navy">{title} <span className="text-sm text-muted-foreground">({sources.length})</span></summary>
-              <ul className="mt-3 space-y-2 text-sm">
-                {sources.map((source) => <li key={source.url}><a className="underline underline-offset-4" href={source.url}>{source.label}</a></li>)}
-              </ul>
-            </details>
-          ))}
+        <p className="mt-3 max-w-3xl leading-relaxed">The entries below distinguish the ads themselves from research and numerical records. Selected academic entries use MLA 9 when the publication details are available.</p>
+        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Archive access varies. The Volvo “Drive Safely” trademark PDF and some legacy manufacturer attachments should be rechecked manually if their host does not open them.</p>
+        <div className="mt-6 max-w-5xl space-y-4">
+          {GROUPS.map(({ title, sources }) => {
+            const entries = uniqueSources(sources)
+            return (
+              <details key={title} className="exhibit-panel p-5">
+                <summary className="cursor-pointer font-serif text-xl text-navy">{title} <span className="text-sm text-muted-foreground">({entries.length})</span></summary>
+                <ul className="mt-4 space-y-4 text-sm">
+                  {entries.map((source) => <BibliographyEntry key={source.url} source={source} />)}
+                </ul>
+              </details>
+            )
+          })}
         </div>
       </div>
     </section>

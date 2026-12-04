@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { publicAssetPath } from "@/lib/public-asset-path"
 import { FILTER_BRANDS, type Brand } from "@/lib/timeline-data"
 import { formatPercent, formatSales, MARKET_SOURCE } from "@/lib/market-data"
 import {
@@ -12,7 +13,7 @@ const FIRST_YEAR = Math.min(...PERFORMANCE_CAMPAIGNS.map(({ year }) => year)) - 
 const LAST_YEAR = Math.max(...PERFORMANCE_CAMPAIGNS.map(({ year }) => year))
 const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, index) => FIRST_YEAR + index)
 const COLORS: Record<Brand, string> = {
-  Ford: "#26395e", BMW: "#9a4526", Toyota: "#00766b", Volvo: "#6a4087", Hyundai: "#8b610b",
+  Ford: "#26395e", BMW: "#9a4526", Toyota: "#00766b", Volvo: "#6a4087", Hyundai: "#795309",
 }
 const SELECT = "exhibit-field font-normal"
 const BUTTON = "exhibit-action border-border bg-background hover:bg-muted"
@@ -61,7 +62,7 @@ function SalesChart({ series, years, metric, focus, campaigns, events }: {
         <li className="text-muted-foreground">◆ Historical event</li>
       </ul>
       <div className="mt-2 overflow-x-auto">
-        <svg viewBox="0 0 850 272" className="w-full min-w-[570px]" role="img" aria-label={PERFORMANCE_METRICS[metric] + " from " + first + " to " + last + ". Exact values appear in the table below."}>
+        <svg viewBox="0 0 850 291" className="w-full min-w-[570px]" role="img" aria-label={PERFORMANCE_METRICS[metric] + " from " + first + " to " + last + ". Exact values appear in the table below."}>
           {grid.map((value) => <g key={value}>
             <line x1={left} x2={right} y1={y(value)} y2={y(value)} stroke="currentColor" opacity="0.13" />
             <text x={left - 9} y={y(value) + 4} textAnchor="end" fill="currentColor" fontSize="12">{axisValue(value)}</text>
@@ -85,9 +86,15 @@ function SalesChart({ series, years, metric, focus, campaigns, events }: {
               </g>
             })}
           </g>)}
+          <text x="448" y="281" textAnchor="middle" fill="currentColor" fontSize="12">Calendar year</text>
+          <text x="14" y="134" textAnchor="middle" transform="rotate(-90 14 134)" fill="currentColor" fontSize="12">
+            {metric === "units" ? "Vehicles" : "Percent"}
+          </text>
           {ticks.map((year) => <text key={year} x={x(year)} y={bottom + 20} textAnchor="middle" fill="currentColor" fontSize="12">{year}</text>)}
         </svg>
       </div>
+      <p className="mt-2 text-sm text-muted-foreground">Points show reported annual observations. Gaps represent unavailable or incompatible data. Campaign and event markers show timing; they do not establish cause.</p>
+      <p className="mt-1 text-sm"><a href="#market-data-sources" className="underline underline-offset-4">Sources and scope for this selection</a></p>
       {values.length === 0 && <p className="mt-2 font-medium">Data unavailable for this selection.</p>}
     </figure>
   )
@@ -172,7 +179,7 @@ export function SalesExplorer({ initialCampaign }: { initialCampaign?: string })
               </div>
             })}
           </div>
-          <a className="mt-4 inline-block underline underline-offset-4" href={"/timeline/" + campaign.periodId + "#" + campaign.id}>Read the advertisement analysis</a>
+          <a className="mt-4 inline-block underline underline-offset-4" href={publicAssetPath("/timeline/" + campaign.periodId + "/#" + campaign.id)}>Read the advertisement analysis</a>
         </section>
       )}
       <details className="exhibit-panel p-4 sm:p-6">
@@ -213,15 +220,15 @@ export function SalesExplorer({ initialCampaign }: { initialCampaign?: string })
         </section>
       </div>
       <section className="exhibit-panel p-4 sm:p-6">
-        <h2 className="font-serif text-2xl text-navy">Sources and methodology</h2>
-        <p className="mt-2">Sales are calendar-year vehicle counts for the United States. The Ford 1958–59 series uses new-car registrations as a sales proxy. Share divides brand volume by the applicable U.S. market total. Unless a dataset specifies otherwise, that total is the sum of the BEA’s 12 unadjusted monthly light-vehicle observations, converted from thousands to vehicles. Year-over-year growth divides the change by the preceding year’s comparable sales volume, even if that year falls just outside the selected range.</p>
-        <p className="mt-2">Missing years and incompatible comparisons are unavailable. Lines connect only adjacent observations in the same series. Historical passenger-car, registration, and modern light-vehicle shares use different market definitions. Some sources report retail sales while others include fleet volume.</p>
+        <h2 id="market-data-sources" className="font-serif text-2xl text-navy">Sources and methodology</h2>
+        <p className="mt-2">Sales are annual U.S. vehicle counts. Historical Ford registrations and Toyota imported passenger-car counts remain in the source list for reference. When the brand total and the national market measure cover the same type of vehicles, share uses the sum of the 12 unadjusted monthly BEA light-vehicle totals. Growth compares adjacent years within the same series, including a preceding year just outside the visible range.</p>
+        <p className="mt-2">Missing years and incompatible comparisons are unavailable. Lines connect only adjacent observations in the same series. The share chart excludes historical passenger-car denominators and Ford totals that may include heavy trucks. Some sources report retail sales while others include fleet volume.</p>
         <a className="mt-2 inline-block underline underline-offset-4" href={MARKET_SOURCE.url}>{MARKET_SOURCE.label}</a>
         <h3 className="mt-5 font-semibold">Datasets in this view</h3>
         {datasets.length ? <ul className="mt-3 space-y-4">{datasets.map((data) => (
           <li key={data.brand + data.start} className="text-sm">
             <p className="font-semibold">{data.brand} · {data.start}–{data.start + data.sales.length - 1} · U.S. vehicle units</p>
-            <p>{data.scope}</p>
+            <p>{data.scope}{data.referenceOnly ? " Shown here for reference." : ""}</p>
             <ul className="mt-1 space-y-1">{data.sources.map((source) => <li key={source.url}>
               <a href={source.url} className="underline underline-offset-4">{source.label}</a>
             </li>)}</ul>

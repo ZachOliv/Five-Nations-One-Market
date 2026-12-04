@@ -1,5 +1,5 @@
 import { LegacyRoute } from "@/components/exhibit/legacy-route"
 
-export default function RetiredMarketPage() {
-  return <LegacyRoute destination="/compare" label="Continue to campaign comparisons" />
+export default function LegacyMarketPage() {
+  return <LegacyRoute destination="/market-data" label="Continue to Market Data" />
 }

@@ -9,6 +9,7 @@ interface BrandDataset {
   sources: SourceRef[]
   comparableWith?: string
   market?: Partial<Record<number, number>>
+  referenceOnly?: boolean
 }
 
 const ref = (label: string, url: string): SourceRef => ({ label, url })
@@ -47,6 +48,7 @@ export const BRAND_DATASETS: BrandDataset[] = [
       brand, start: window.start, sales, scope: window.id === "hyundai2009" ? window.scope + " Hyundai brand excludes Kia and predates Genesis as a standalone brand." : window.scope, sources: window.sources,
       comparableWith: brand === "Volvo" ? brand : undefined,
       market: brand === "Toyota" ? {} : undefined,
+      referenceOnly: window.id === "toyota1974",
     }]
   })),
   modernSeries("Ford", [1974009, 2097256], ref("Ford, Q4 2025 sales by brand", "https://s205.q4cdn.com/882619693/files/doc_news/2026/Jan/06/Ford-U-S-Q4-2025-Sales-Release.pdf#page=6")),
@@ -55,7 +57,7 @@ export const BRAND_DATASETS: BrandDataset[] = [
   modernSeries("Volvo", [125243, 121607], ref("Volvo Cars, December 2025 U.S. retail sales table", "https://www.volvocars.com/us/media/corporate/sales-volumes/2025-12/")),
   modernSeries("Hyundai", [836802, 901686], ref("Hyundai Motor America, full-year 2025 sales", "https://www.prnewswire.com/news-releases/hyundai-motor-america-achieves-record-december-and-fifth-consecutive-year-of-record-retail-sales-302652033.html")),
   {
-    brand: "Ford", start: 1958, sales: [1028893, 1468451],
+    brand: "Ford", start: 1958, sales: [1028893, 1468451], referenceOnly: true,
     scope: "U.S. new passenger-car registrations for the Ford make, used as a proxy for retail sales. The Ward’s 1959 tally is a contemporaneous count. Other reporting gives a slightly different final count. Share uses registrations across all makes.",
     market: { 1958: 4684814, 1959: 6306500 },
     sources: [
@@ -139,13 +141,13 @@ export type PerformanceMetric = keyof typeof PERFORMANCE_METRICS
 function observations(brand: Brand) {
   const series = new Map<number, { units: number; seriesKey: string; market?: number }>()
   BRAND_DATASETS.forEach((dataset, index) => {
-    if (dataset.brand !== brand) return
+    if (dataset.brand !== brand || dataset.referenceOnly) return
     dataset.sales.forEach((units, offset) => {
       const year = dataset.start + offset
       if (series.has(year)) return
       series.set(year, {
         units, seriesKey: dataset.comparableWith ?? String(index),
-        market: (dataset.market ?? MARKET_TOTALS)[year],
+        market: dataset.market || brand === "Ford" ? undefined : MARKET_TOTALS[year],
       })
     })
   })

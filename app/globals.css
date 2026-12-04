@@ -163,3 +163,10 @@
 @utility exhibit-action {
   @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2;
 }
+
+[data-manufacturer="Ford"] { --manufacturer: #26395e; }
+[data-manufacturer="BMW"] { --manufacturer: #9a4526; }
+[data-manufacturer="Toyota"] { --manufacturer: #00766b; }
+[data-manufacturer="Volvo"] { --manufacturer: #6a4087; }
+[data-manufacturer="Hyundai"] { --manufacturer: #795309; }
+.manufacturer-text { color: var(--manufacturer, var(--navy)); }

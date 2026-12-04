@@ -10,6 +10,9 @@ import { FULL_AD_ANALYSES } from "@/lib/ad-analyses"
 import { CAMPAIGN_INTERPRETATION } from "@/lib/campaign-interpretation"
 import { SUPPLIED_CAMPAIGN_RESEARCH } from "@/lib/campaign-research"
 import { CAMPAIGN_UNIT_RECORDS } from "@/lib/campaign-unit-records"
+import { CAMPAIGN_VISUAL_READINGS } from "@/lib/campaign-visual-readings"
+import { SHORT_FORM_READINGS } from "@/lib/short-form-readings"
+import { SupportingEvidence } from "./supporting-evidence"
 import { CAMPAIGN_IMAGES } from "@/lib/campaign-images"
 import { MODEL_T_PHOTO } from "@/lib/vehicle-photos"
 import { AdSlot } from "./ad-slot"
@@ -23,6 +26,8 @@ export function EraCard({ campaign }: { campaign: Campaign }) {
   const [expanded, setExpanded] = useState(false)
   const panelId = useId()
   const unitRecord = CAMPAIGN_UNIT_RECORDS[campaign.id]
+  const reading = SHORT_FORM_READINGS[campaign.id]
+  const contextSource = SUPPLIED_CAMPAIGN_RESEARCH[campaign.id]?.scholarship[0] ?? campaign.secondary ?? campaign.sources?.[0]
   const campaignImage = CAMPAIGN_IMAGES[campaign.id]
   const research = SUPPLIED_CAMPAIGN_RESEARCH[campaign.id]
   const interpretation = CAMPAIGN_INTERPRETATION[campaign.id]
@@ -30,10 +35,10 @@ export function EraCard({ campaign }: { campaign: Campaign }) {
 
   return (
     <section id={campaign.id} aria-labelledby={`title-${campaign.id}`} className="exhibit-container scroll-mt-36 py-4">
-      <article className="exhibit-panel overflow-hidden">
+      <article className="exhibit-panel overflow-hidden" data-manufacturer={campaign.brand}>
         <div className="flex flex-col gap-5 p-5 md:p-8">
           <header>
-            <Badge variant="secondary">{campaign.brand} · {MANUFACTURERS[campaign.brand].country}</Badge>
+            <Badge variant="secondary" className="manufacturer-text">{campaign.brand} · {MANUFACTURERS[campaign.brand].country}</Badge>
             <p className="mt-2 text-sm text-muted-foreground">{campaign.date} · {campaign.market}</p>
             <h4 id={`title-${campaign.id}`} className="mt-2 border-l-4 border-navy pl-4 font-serif text-2xl text-navy md:text-3xl">“{campaign.slogan}”</h4>
           </header>
@@ -65,14 +70,24 @@ export function EraCard({ campaign }: { campaign: Campaign }) {
             <dl className="grid gap-5 sm:grid-cols-2">
               {[
                 ["Historical and Cultural Context", research?.background ?? campaign.background],
-                ["Language and Rhetoric", research?.rhetoric ?? campaign.analysis],
-                ["Imagery and Visual Communication", research?.imagery ?? campaign.imagery],
+                ["Short-Form Analysis", research?.rhetoric ?? campaign.analysis],
+                ["Visual Analysis", research?.imagery ?? campaign.imagery],
                 ["Intended Audience", research?.audience ?? campaign.targetAudience],
-                ["Competitive Strategy", research?.strategy ?? campaign.strategy],
+                ["Brand Strategy", research?.strategy ?? campaign.strategy],
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt className="font-serif text-lg text-navy">{label}</dt>
-                  <dd className="mt-1 text-pretty text-sm leading-relaxed">{value}</dd>
+                  <dd className="mt-1 space-y-2 text-pretty text-sm leading-relaxed">
+                    <p>{value}</p>
+                    {label === "Short-Form Analysis" && reading && <p>{reading[4]}</p>}
+                    {label === "Visual Analysis" && (
+                      <>
+                        <p>{CAMPAIGN_VISUAL_READINGS[campaign.id]}</p>
+                        <p><Citation source={research?.artifact ?? campaign.artifact} /></p>
+                      </>
+                    )}
+                    {label === "Historical and Cultural Context" && contextSource && <p><Citation source={contextSource} /></p>}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -98,6 +113,7 @@ export function EraCard({ campaign }: { campaign: Campaign }) {
                 <p className="mt-1">{research?.limitations ?? interpretation?.limitations}</p>
               </section>
             </div>
+            <SupportingEvidence campaignId={campaign.id} />
             <section className="exhibit-panel p-4 text-sm leading-relaxed sm:p-5">
               <h5 className="font-serif text-lg text-navy">Vehicle Sales and Production</h5>
               {unitRecord && (
