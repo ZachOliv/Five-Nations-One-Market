@@ -9,7 +9,7 @@ export function IntroductionSection() {
         <div>
           <h2 id="intro-heading" className="exhibit-heading text-navy">Five Manufacturers in the U.S. Market</h2>
           <div className="mt-5 space-y-4 text-pretty leading-relaxed">
-            <p className="font-medium text-navy">In the U.S. market, a short automobile slogan taught readers what to value about a car. Ford made ownership sound widely attainable, BMW turned driving into a pleasure worth paying for, Toyota moved from small-car expertise to the satisfaction of owning one, Volvo made safety a responsibility, and Hyundai offered reassurance in a purchase that could feel risky.</p>
+            <p className="text-navy">In the U.S. market, a short automobile slogan taught readers what to value about a car. Ford made ownership sound widely attainable, BMW turned driving into a pleasure worth paying for, Toyota moved from small-car expertise to the satisfaction of owning one, Volvo made safety a responsibility, and Hyundai offered reassurance in a purchase that could feel risky.</p>
             <p>Across the five brands, lasting identities came from changing what a familiar promise meant. A safer drive could come to mean designing for more kinds of occupants. Reassurance could shift from the price of a car to what happened if a buyer lost a job. The words, images, and terms of each offer make those shifts visible.</p>
             <p>Choose a manufacturer in the timeline to follow its campaigns and market entry, or use the comparison tool to read two campaigns side by side.</p>
           </div>
