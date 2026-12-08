@@ -126,8 +126,8 @@ export function getCoverage(period: Period, brand: Brand) {
     return { status: "Before U.S. entry", text: note ?? `${brand} entered the U.S. market in the ${Math.floor(manufacturer.usEntry / 10) * 10}s.`, source: manufacturer.source }
   }
   return {
-    status: "Artifact unverified",
-    text: note ?? "The exhibit has yet to verify an original campaign artifact for this brand and period.",
+    status: "No verified advertisement included in this exhibit",
+    text: note ?? "Coverage varies by manufacturer and period.",
     source: key === "1990s-Hyundai"
       ? { label: "Los Angeles Times, contemporary report on the 1992 campaign", url: "https://www.latimes.com/archives/la-xpm-1992-09-30-fi-295-story.html" }
       : key === "1950s-Volvo"

@@ -88,7 +88,7 @@ export function SourcesSection() {
       <div className="exhibit-container">
         <h1 id="sources-heading" className="exhibit-heading text-navy">Sources and References</h1>
         <p className="mt-3 max-w-3xl leading-relaxed">The entries below distinguish the ads themselves from research and numerical records. Academic entries use MLA 9 and explain how each source informs the exhibit. Publication records and public case summaries identify the version available to readers.</p>
-        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Some original media require a manual check. The USPTO decision is indexed with an excerpt of Volvo’s 1992 ad, though direct PDF access can vary. The Volvo E.V.A. video needs a playback check. Its research archive and manufacturer materials document the initiative. The BMW 1975 print link can lead to a retrospective with an embedded scan.</p>
+        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Some original media require a manual check. The USPTO decision is indexed with an excerpt of Volvo’s 1992 ad, though direct PDF access can vary. The Volvo E.V.A. video needs a playback check. Its research archive and manufacturer materials document the initiative. The BMW 1975 print link can lead to a retrospective with an embedded scan. Toyota’s “Brothers” campaign has both a video page and a release PDF in the campaign sources. The date and original placement of the Hyundai ERIC print ad remain unconfirmed.</p>
         <div className="mt-6 max-w-5xl space-y-4">
           {GROUPS.map(({ title, sources }) => {
             const entries = uniqueSources(sources)

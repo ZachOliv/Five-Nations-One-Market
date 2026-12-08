@@ -74,10 +74,10 @@ export const ARCHIVAL_CAMPAIGNS: Campaign[] = [
 
 export const ARCHIVAL_RESEARCH: Record<string, SuppliedResearch> = {
   "ford-speaks": {
-    "analysis": "The headline makes Ford sound like an authority, but the advertisement backs up that confidence with practical reasons to buy a Model T. It emphasizes simple operation, light weight, and strong construction, then gives the low price prominent type. Read beside the later “Universal Car” advertisement, it shows how early Ford promoted the idea of a car ordinary buyers could use and afford.",
+    "analysis": "The headline “When Ford Speaks, the World Listens” turns a company into a speaker and gives it an audience as large as “the World.” The balanced clauses make attention sound like an automatic response. Under that sweeping claim, the ad gets specific. It touts simple operation, light weight, and strong construction, while large type makes the prices easy to find. A reader can take in the confident headline and still judge the offer by practical details. Read beside the later “Universal Car” line, the ad shows Ford making two related claims. One asks readers to listen to a name that already sounds authoritative. The other asks them to imagine that the car could fit into their own lives.",
     "themes": "Affordability, ease of use, product credibility.",
     "background": "The Henry Ford dates this Model T advertisement to November 23, 1910. The museum places it in a period when automobile ads often emphasized reliability, ease of operation, and value.",
-    "rhetoric": "The headline personifies Ford as a speaker the whole world heeds. That sweeping claim draws readers into copy that gives them concrete specifications to consider.",
+    "rhetoric": "The verbs “speaks” and “listens” personify both Ford and its audience. The short line moves from one named speaker to an entire world of listeners.",
     "imagery": "The black-and-white print layout sets the model names and prices in oversized type above smaller columns of explanatory copy.",
     "audience": "Readers weighing the price of a car and whether it would be practical to operate.",
     "strategy": "Ford makes the purchase feel more approachable by putting the price and ease of use at the center of the pitch.",
@@ -91,10 +91,10 @@ export const ARCHIVAL_RESEARCH: Record<string, SuppliedResearch> = {
     "scholarship": []
   },
   "toyota-love": {
-    "analysis": "In this Kaimuki Toyota newspaper ad, “I love what you do for me” appears below a grid of used cars and advertised prices. The line sounds as if it comes from a satisfied customer. The dealership puts names and faces alongside the listings, giving a national campaign a more personal, local voice.",
+    "analysis": "In Kaimuki Toyota’s 1991 newspaper ad, “I Love What You Do for Me” appears below a grid of used cars and prices. The line reads like something a satisfied customer might say. Its first-person voice makes the brand’s claim sound personal, even though the words come from the advertiser. Employee portraits bring that claim down to the scale of a local dealership. The display includes used vehicles from more than one make, so “what you do for me” can point to the help a buyer gets at the dealership as well as to a Toyota vehicle. The holiday promotion gives readers a specific occasion to act on a national slogan that leaves the promised benefit open.",
     "themes": "Customer satisfaction, personal service, local retail advertising.",
     "background": "The June 27–July 3, 1991 issue carries a Hawaii dealership promotion timed to the July Fourth holiday. It preserves one local use of Toyota’s national slogan.",
-    "rhetoric": "The use of “I” lets the brand speak in the customer’s voice. “For me” leaves room for buyers to imagine the kind of help or value that matters to them.",
+    "rhetoric": "The phrase “what you do” leaves the favor unstated. A shopper can fill in that blank with help comparing cars, advice from staff, or a price that fits a budget.",
     "imagery": "Employee portraits flank boxed listings for used vehicles. The Toyota emblem and slogan sit below the grid.",
     "audience": "Local shoppers comparing used vehicles and looking for a dealership they can visit during the promotion.",
     "strategy": "The dealer combines short-term sale prices with a recognizable national slogan. Because the listings include several makes, the promise of customer satisfaction can apply to the dealership as well as to Toyota vehicles.",
@@ -108,10 +108,10 @@ export const ARCHIVAL_RESEARCH: Record<string, SuppliedResearch> = {
     "scholarship": []
   },
   "bmw-z3": {
-    "analysis": "BMW introduced the Z3 to audiences through GoldenEye before it went on sale in the United States. The Neiman Marcus Christmas catalog extended that introduction by offering a limited-edition version associated with Bond. The ad made owning the roadster a way of participating in the film’s world.",
+    "analysis": "BMW introduced the Z3 to film audiences through GoldenEye in 1995, before its U.S. retail launch the following spring. The Neiman Marcus Christmas catalog extended the introduction with a limited-edition roadster tied to the film. The possessive in “James Bond’s BMW” identifies the car through a fictional owner. Readers who know Bond can supply the associations of stylish danger and adventure without a list of performance claims. As BMW recalls, the catalog version carried 007 details while leaving out the film car’s gadgets. That distinction helped turn a prop into something buyers could actually order. The catalog linked BMW’s promise of driving pleasure to the chance to own a recognizable piece of a story.",
     "themes": "Product placement, celebrity association, exclusivity, driving pleasure.",
     "background": "BMW built the Z3 in Spartanburg, South Carolina. GoldenEye gave the roadster its public debut in 1995, ahead of its spring 1996 retail launch.",
-    "rhetoric": "Calling it “James Bond’s BMW” borrows the character’s identity and implies that the buyer can share part of his experience. The catalog also distinguishes the purchasable car from its film counterpart by playing with the idea of Bond’s gadgets.",
+    "rhetoric": "The possessive gives the car a role in the story before the model name does. The catalog’s limited edition gives that borrowed identity a concrete retail form.",
     "imagery": "The catalog ad presents the roadster alongside copy that identifies it with the film and describes the limited-edition offer.",
     "audience": "Prospective premium roadster buyers, Bond fans, and shoppers browsing the Neiman Marcus Christmas catalog.",
     "strategy": "BMW used a film appearance to introduce the car and reinforced it through a limited-edition retail offer, dealer screenings, and related publicity.",
